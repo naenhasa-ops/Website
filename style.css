@@ -1,0 +1,106 @@
+:root {
+    --primary: #0066ff;
+    --dark: #1a1a1a;
+    --gray: #555;
+    --light: #f5f7fc;
+    --white: #fff;
+    --shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: var(--light);
+    color: var(--dark);
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    margin-left: 18px;
+    color: var(--gray);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(135deg, #dfeaff, #f5f9ff);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero-btns {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 22px;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid #ccc;
+    text-decoration: none;
+    color: var(--dark);
+    margin-right: 10px;
+    display: inline-block;
+}
+
+.btn.primary {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+}
+
+/* MODULE LIST */
+.section-title {
+    text-align: center;
+    margin: 40px 0 20px;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.module-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--dark);
+    box-shadow: var(--shadow);
+    transition: 0.2s;
+}
+
+.module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--white);
+    margin-top: 40px;
+    box-shadow: var(--shadow);
+}

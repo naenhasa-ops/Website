@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Ekonomi Satu per Satu</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    width: 90%;
+    max-width: 700px;
+    background: #fff;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.question p {
+    font-weight: bold;
+    font-size: 18px;
+}
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+}
+#submitBtn {
+    background: #007bff;
+}
+#submitBtn:hover {
+    background: #0056c9;
+}
+#menuBtn {
+    background: #28a745;
+}
+#menuBtn:hover {
+    background: #1e7e34;
+}
+.btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    padding: 15px;
+    background: #e9f5ff;
+    border-left: 5px solid #0084ff;
+    display: none;
+}
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Kuis Ekonomi Satu per Satu</h2>
+
+<div id="quizArea"></div>
+
+<div class="btn-container">
+    <button id="submitBtn" onclick="submitAnswer()">Kirim Jawaban</button>
+    <button id="menuBtn" onclick="goToMenu()">Kembali ke Menu Utama</button>
+</div>
+
+<div id="result" class="result"></div>
+</div>
+
+<script>
+// ========================
+// DATA SOAL
+// ========================
+const questions = [
+    { q:"Kelangkaan terjadi karena...", a:"Keterbatasan alat pemuas kebutuhan", options:["Keterbatasan alat pemuas kebutuhan","Kebutuhan manusia sedikit","Ketersediaan barang tidak terbatas"] },
+    { q:"Berikut yang termasuk kebutuhan primer adalah...", a:"Makanan", options:["Makanan","Perhiasan","Liburan"] },
+    { q:"Permintaan akan naik jika...", a:"Harga barang turun", options:["Harga barang turun","Gaji masyarakat turun","Harga barang naik"] },
+    { q:"Hukum penawaran menyatakan bahwa...", a:"Harga naik → jumlah yang ditawarkan naik", options:["Harga naik → jumlah yang ditawarkan naik","Harga turun → penawaran naik","Harga tidak berpengaruh pada penawaran"] },
+    { q:"Pasar adalah...", a:"Tempat bertemunya pembeli dan penjual", options:["Tempat bertemunya pembeli dan penjual","Tempat menjual barang saja","Tempat pembeli berkumpul"] },
+    { q:"Inflasi adalah...", a:"Kenaikan harga barang secara umum dan terus menerus", options:["Kenaikan harga barang secara umum dan terus menerus","Penurunan harga barang","Naiknya nilai uang"] },
+    { q:"Pengangguran terjadi ketika...", a:"Seseorang tidak memiliki pekerjaan", options:["Seseorang tidak memiliki pekerjaan","Pekerja bekerja terlalu banyak","Pekerja bekerja paruh waktu"] },
+    { q:"Yang termasuk instrumen kebijakan moneter adalah...", a:"Operasi pasar terbuka", options:["Operasi pasar terbuka","Pengurangan pajak","Pembangunan infrastruktur"] },
+    { q:"PDB adalah singkatan dari...", a:"Produk Domestik Bruto", options:["Produk Domestik Bruto","Pendapatan Dasar Bersih","Pembentukan Dana BUMN"] },
+    { q:"Sistem ekonomi kapitalis ditandai dengan...", a:"Kepemilikan pribadi atas alat produksi", options:["Kepemilikan pribadi atas alat produksi","Penguasaan penuh oleh negara","Semua barang untuk pemerintah"] },
+    { q:"Sistem ekonomi sosialis menekankan...", a:"Kepemilikan negara atas alat produksi", options:["Kepemilikan negara atas alat produksi","Persaingan bebas","Pembebasan harga"] },
+    { q:"Barang substitusi adalah...", a:"Barang yang dapat saling menggantikan", options:["Barang yang dapat saling menggantikan","Barang langka","Barang mahal"] },
+    { q:"Contoh barang komplementer adalah...", a:"Mobil dan bensin", options:["Mobil dan bensin","Kopi dan teh","Buku dan pensil"] },
+    { q:"Kurva permintaan bergerak dari...", a:"Kiri atas ke kanan bawah", options:["Kiri atas ke kanan bawah","Kanan atas ke kiri bawah","Kiri bawah ke kanan atas"] },
+    { q:"Penghasilan nasional dapat dihitung dengan metode...", a:"Produksi, pendapatan, dan pengeluaran", options:["Produksi, pendapatan, dan pengeluaran","Produksi saja","Pengeluaran saja"] },
+    { q:"BUMN adalah perusahaan yang dimiliki oleh...", a:"Pemerintah", options:["Pemerintah","Swasta","Perorangan"] },
+    { q:"Perusahaan dagang memperoleh keuntungan dari...", a:"Selisih harga beli dan jual", options:["Selisih harga beli dan jual","Produksi barang","Bantuan pemerintah"] },
+    { q:"Ekspor adalah...", a:"Penjualan barang ke luar negeri", options:["Penjualan barang ke luar negeri","Pembelian dari luar negeri","Barang lokal"] },
+    { q:"Impor berdampak pada...", a:"Bertambahnya barang luar negeri", options:["Bertambahnya barang luar negeri","Berkurangnya barang lokal","Harga tidak berubah"] },
+    { q:"Tujuan utama pembangunan ekonomi adalah...", a:"Meningkatkan kesejahteraan masyarakat", options:["Meningkatkan kesejahteraan masyarakat","Menambah utang pemerintah","Mengurangi ekspor"] }
+];
+
+// ========================
+// ACak ARRAY
+// ========================
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+// ========================
+// VARIABEL GLOBAL
+// ========================
+let shuffledQuestions = shuffle([...questions]);
+let current = 0;
+let score = 0;
+
+// ========================
+// RENDER SOAL
+// ========================
+function renderQuestion() {
+    const quizArea = document.getElementById("quizArea");
+    quizArea.innerHTML = "";
+    if(current >= shuffledQuestions.length) {
+        showResult();
+        return;
+    }
+    const item = shuffledQuestions[current];
+    const div = document.createElement("div");
+    div.classList.add("question");
+    div.dataset.correct = item.a;
+    div.innerHTML = `<p>Soal ${current+1} dari ${shuffledQuestions.length}: ${item.q}</p>`;
+
+    const options = shuffle([...item.options]);
+    options.forEach(opt => {
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = opt;
+        div.appendChild(radio);
+        div.appendChild(document.createTextNode(" " + opt));
+        div.appendChild(document.createElement("br"));
+    });
+
+    quizArea.appendChild(div);
+}
+
+// ========================
+// KIRIM JAWABAN & LANJUT SOAL
+// ========================
+function submitAnswer() {
+    const selected = document.querySelector('input[name="answer"]:checked');
+    if(!selected) {
+        alert("Silakan pilih jawaban terlebih dahulu!");
+        return;
+    }
+    const correct = document.querySelector(".question").dataset.correct;
+    if(selected.value === correct) score++;
+    current++;
+    renderQuestion();
+}
+
+// ========================
+// HASIL AKHIR
+// ========================
+function showResult() {
+    document.getElementById("quizArea").innerHTML = "";
+    const result = document.getElementById("result");
+    result.style.display = "block";
+    result.innerHTML = `<p class="score">Nilai Anda: <strong>${score} / ${shuffledQuestions.length}</strong></p>
+                        <p>Status: <strong>${score >= 15 ? "LULUS" : "BELUM LULUS"}</strong></p>`;
+}
+
+// ========================
+// MENU UTAMA
+// ========================
+function goToMenu() {
+    window.location.href = "index.html"; // ganti sesuai alamat menu utama
+}
+
+// Render soal pertama
+window.onload = renderQuestion;
+</script>
+
+</body>
+</html>
